@@ -2,10 +2,11 @@
   "name": "@jkmadison/sanity-plugin-external-files",
   "version": "5.0.4",
   "description": "Core library for external object storage providers in Sanity.io studio.",
+  "type": "module",
   "scripts": {
     "clear-lib": "node clearLib.js",
-    "build": "npm run clear-lib && tsc && tsc --module esnext --outDir build/esm",
-    "dev": "concurrently \"tsc -w\" \"tsc --module esnext --outDir build/esm -w\"",
+    "build": "npm run clear-lib && tsc",
+    "dev": "tsc -w",
     "prepublish": "npm run build"
   },
   "repository": {
@@ -37,16 +38,18 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@types/styled-components": "^5.1.26",
-    "concurrently": "^8",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "sanity": "^5.2",
-    "styled-components": "^6.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0",
     "typescript": "^5"
   },
   "peerDependencies": {
-    "sanity": "^5.2.0",
+    "sanity": "^6.27.0 || ^7.0.0",
     "styled-components": "^5 || ^6"
+  },
+  "engines": {
+    "node": ">=22.12"
   },
   "bugs": {
     "url": "https://github.com/hdoro/sanity-plugin-external-files/issues"
@@ -55,13 +58,9 @@
   "exports": {
     ".": {
       "types": "./build/index.d.ts",
-      "import": "./build/esm/index.js",
-      "require": "./build/index.js",
-      "default": "./build/esm/index.js"
+      "default": "./build/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./build/index.js",
-  "module": "./build/esm/index.js",
   "types": "./build/index.d.ts"
 }
